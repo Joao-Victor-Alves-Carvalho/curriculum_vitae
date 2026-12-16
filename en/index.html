@@ -21,7 +21,7 @@
   <script>document.documentElement.classList.add("js")</script>
   <script src="../script.js" defer></script>
 </head>
-<body>
+<body data-close="Close">
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <defs>
       <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
@@ -374,9 +374,70 @@
           </div>
         </article>
 
+        <div class="studio">
+          <figure class="cad" data-cad>
+            <div class="cad__bar"><span class="cad__logo" aria-hidden="true">I</span><p>Autodesk Inventor — mini-cnc-lathe.iam</p></div>
+            <div class="cad__tabs"><button type="button" class="cad__tab is-active" data-go="0">Sketch</button><button type="button" class="cad__tab" data-go="1">3D model</button><button type="button" class="cad__tab" data-go="2">Assembly</button><button type="button" class="cad__tab" data-go="3">Prototype</button></div>
+            <div class="cad__viewport">
+              <div class="cad__stage is-active" data-stage="0">
+                <svg class="sketch" viewBox="0 0 400 260" role="img" aria-label="Sketch">
+                  <defs><linearGradient id="metal-en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e3"/><stop offset=".45" stop-color="#f8fafc"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs>
+                  <line class="sk-center" x1="36" y1="130" x2="356" y2="130"/>
+                  <path class="sk-fill" fill="url(#metal-en)" d="M60 85H120V70H240V40H330V220H240V190H120V175H60Z"/>
+                  <path class="sk-line" pathLength="1" d="M60 85H120V70H240V40H330V220H240V190H120V175H60Z"/>
+                  <g class="sk-dim">
+                    <path d="M60 236V246M120 236V246M240 236V246M330 236V246M60 241H330"/>
+                    <text x="90" y="256">10</text><text x="180" y="256">20</text><text x="285" y="256">15</text>
+                    <text x="72" y="122">Ø15</text><text x="164" y="122">Ø20</text><text x="268" y="122">Ø30</text>
+                  </g>
+                </svg>
+              </div>
+                <div class="cad__stage" data-stage="1"><img src="../img/projetos/torno-modelo-3d.jpg" alt="3D model of the mini CNC lathe with its enclosure, made in Autodesk Inventor" width="993" height="460" loading="lazy"></div>
+                <div class="cad__stage" data-stage="2"><img src="../img/projetos/torno-base-3d.jpg" alt="Mini CNC lathe base with motor, chuck, tool turret and X and Z slides, modeled in Autodesk Inventor" width="989" height="377" loading="lazy"></div>
+                <div class="cad__stage cad__stage--photo" data-stage="3"><img src="../img/projetos/torno-prototipo.jpg" alt="The finished mini CNC lathe prototype, with electrical panel and acrylic guarding" width="1100" height="615" loading="lazy"></div>
+              <span class="cad__cube" aria-hidden="true"></span>
+            </div>
+            <figcaption>From sketch to prototype: the mini CNC lathe I modeled in Autodesk Inventor and the team built.</figcaption>
+          </figure>
+          <figure class="code" data-code>
+            <div class="code__bar"><span></span><span></span><span></span><p>cnc-lathe — Visual Studio Code</p></div>
+            <div class="code__tabs"><span class="code__tab is-active" data-tab="0">interface.py</span><span class="code__tab" data-tab="1">torno.ino</span></div>
+            <pre class="code__editor"><code class="code__src" data-lang="py">import serial
+
+def enviarArduino(comando: str):
+    arduino.write(comando.encode())
+    arduino.flush()
+
+def esperaArduino():
+    msg = str(arduino.readline())
+    return msg[2:-5]
+
+for linha in codigo_g:
+    enviarArduino(linha)
+    esperaArduino()  # wait for the Arduino &quot;Ok&quot;</code><code class="code__src" data-lang="cpp" hidden>void loop() {
+  while (Serial.available() == 0) {}
+  String linha_comando = Serial.readString();
+  linha_comando.trim();
+  // interpret the line and move the axes
+  executaLinha(linha_comando);
+  Serial.println(&quot;Ok&quot;);
+}</code></pre>
+            <div class="code__term"><p>SERIAL MONITOR · COM3 · 9600</p><pre data-term data-tool="Ferramenta 1 definida"></pre></div>
+            <figcaption>Simplified excerpts of the capstone code: the Python interface sends the G-code and the Arduino replies “Ok” to each line.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery">
+          <p class="gallery__title">Photos of the finished prototype</p>
+          <div class="gallery__grid">
+            <button type="button" class="gallery__item" data-zoom="../img/projetos/torno-prototipo.jpg" aria-label="Enlarge image: Finished mini CNC lathe prototype"><img src="../img/projetos/torno-prototipo.jpg" alt="Finished mini CNC lathe prototype" loading="lazy"></button>
+            <button type="button" class="gallery__item" data-zoom="../img/projetos/torno-painel.jpg" aria-label="Enlarge image: Open electrical panel with the Arduino and motor drivers"><img src="../img/projetos/torno-painel.jpg" alt="Open electrical panel with the Arduino and motor drivers" loading="lazy"></button>
+            <button type="button" class="gallery__item" data-zoom="../img/projetos/torno-torre.jpg" aria-label="Enlarge image: 4-position tool turret"><img src="../img/projetos/torno-torre.jpg" alt="4-position tool turret" loading="lazy"></button>
+          </div>
+        </div>
+
         <div class="projects">
           <article class="project">
-            <span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg></span>
+            <button type="button" class="project__media" data-zoom="../img/projetos/fadiga-montagem-3d.jpg" aria-label="Enlarge image: 3D assembly of the fatigue testing machine, modeled in Autodesk Inventor"><img src="../img/projetos/fadiga-montagem-3d.jpg" alt="3D assembly of the fatigue testing machine, modeled in Autodesk Inventor" width="720" height="590" loading="lazy"></button>
             <p class="project__meta">Supervised project · Mechanical Engineering · UNIP · 2021</p>
             <h3>Rotating bending fatigue testing machine</h3>
             <dl>
@@ -393,7 +454,7 @@
           </article>
 
           <article class="project">
-            <span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#i-disc"/></svg></span>
+            <button type="button" class="project__media" data-zoom="../img/projetos/abrasometro-explodida.jpg" aria-label="Enlarge image: Exploded view of the abrasion tester assembly, modeled in Autodesk Inventor"><img src="../img/projetos/abrasometro-explodida.jpg" alt="Exploded view of the abrasion tester assembly, modeled in Autodesk Inventor" width="958" height="664" loading="lazy"></button>
             <p class="project__meta">Supervised project · Mechanical Engineering · UNIP · 2020</p>
             <h3>Abrasion tester with silicon carbide wheel</h3>
             <dl>
