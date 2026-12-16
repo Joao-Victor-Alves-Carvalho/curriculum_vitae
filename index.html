@@ -52,6 +52,13 @@
       <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
       <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 8.5c0 3.3 2.7 6 6 6l1-1.5-2-1-1 1c-1-.4-2.1-1.5-2.5-2.5l1-1-1-2-1.5 1Z"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6"/></symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+      <symbol id="i-file-code" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M10 13l-2 2 2 2M14 17l2-2-2-2"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-cable" viewBox="0 0 24 24"><path d="M4 9a2 2 0 0 1-2-2V5h6v2a2 2 0 0 1-2 2Z"/><path d="M3 5V3M7 5V3M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M17 21v-2M21 21v-2M22 19h-6v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2Z"/></symbol>
+      <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9V3z"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
       <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/><path d="M19 3v4M17 5h4"/></symbol>
@@ -326,8 +333,97 @@
       </div>
     </section>
 
+    <!-- PROJETOS ACADÊMICOS -->
+    <section id="academicos" class="section">
+      <div class="wrap">
+        <h2>Projetos acadêmicos</h2>
+        <p class="section__intro">Máquinas e protótipos que projetei em equipe durante a graduação e o curso técnico, do cálculo à integração entre software e hardware.</p>
+
+        <article class="project project--featured project--academic">
+          <div class="featured__main">
+            <p class="project__meta"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg>TCC · Engenharia Mecânica · UNIP · 2022</p>
+            <h3>Mini torno CNC para fins didáticos</h3>
+            <dl>
+              <dt>Desafio</dt>
+              <dd>Poucas instituições de ensino têm tornos CNC por causa do custo. A proposta foi construir um mini torno CNC portátil, de baixo custo e didático, com os componentes visíveis e proteções de acordo com a NR-12.</dd>
+              <dt>Minha contribuição</dt>
+              <dd>Fiz manualmente a integração entre o software e a máquina: a comunicação serial entre a interface em <strong>Python (PyQt5)</strong> e o código em <strong>C++ do Arduino</strong>. A interface conecta ao Arduino, carrega o código G e envia um comando por vez. O Arduino interpreta cada linha, gera os pulsos dos motores de passo dos eixos X e Z, troca a ferramenta na torre de 4 posições e responde “Ok” para liberar o próximo comando. A interface também guia a preparação da máquina, com a referência de cada ferramenta na face e no diâmetro da peça, e permite mover os eixos manualmente.</dd>
+              <dt>Resultado</dt>
+              <dd>Protótipo funcional, com repetibilidade satisfatória dos eixos e custo estimado de R$ 8.920,70, cerca de 51% abaixo de um mini torno CNC comercial comparável (R$ 18.353,09).</dd>
+            </dl>
+            <ul class="tags tags--small">
+              <li>Python</li><li>PyQt5</li><li>pyserial</li><li>C++</li><li>Arduino</li><li>Código G</li><li>Motores de passo NEMA 23</li><li>NR-12</li>
+            </ul>
+          </div>
+          <dl class="featured__stats">
+            <div><dt>Python ↔ C++</dt><dd>integração serial feita à mão</dd></div>
+            <div><dt>3</dt><dd>motores de passo: eixos X, Z e torre de ferramentas</dd></div>
+            <div><dt>−51%</dt><dd>custo estimado frente a um modelo comercial</dd></div>
+          </dl>
+          <div class="pipeline">
+            <p class="pipeline__label">Como o código chega à máquina</p>
+            <ol class="pipeline__steps">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-file-code"/></svg><strong>Código G</strong><small>gerado na simulação CAM</small></li>
+              <li class="is-mine"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg><strong>Interface Python</strong><small>PyQt5 · envia linha a linha</small></li>
+              <li class="is-mine"><svg class="ico" aria-hidden="true"><use href="#i-cable"/></svg><strong>Serial USB</strong><small>comando → “Ok”</small></li>
+              <li class="is-mine"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg><strong>Arduino em C++</strong><small>interpreta e gera os pulsos</small></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-cog"/></svg><strong>Motores de passo</strong><small>eixos X, Z e torre</small></li>
+            </ol>
+            <p class="pipeline__legend"><span></span>Etapas que desenvolvi</p>
+          </div>
+        </article>
+
+        <div class="projects">
+          <article class="project">
+            <span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg></span>
+            <p class="project__meta">APS · Engenharia Mecânica · UNIP · 2021</p>
+            <h3>Máquina de ensaio de fadiga por flexão rotativa</h3>
+            <dl>
+              <dt>Desafio</dt>
+              <dd>Projetar uma máquina de ensaio de fadiga seguindo a norma ASTM E466, pronta para ser fabricada.</dd>
+              <dt>Solução da equipe</dt>
+              <dd>Dimensionamos motor, eixos, mancais, sistema de carga e estrutura. Os diferenciais foram a carga aplicada por barra roscada trapezoidal com porca usinada, a base do motor que se move e aciona uma chave micro switch quando o corpo de prova rompe, e um contador de ciclos com sensor magnético no lugar do analógico.</dd>
+              <dt>Resultado</dt>
+              <dd>Projeto completo, com desenhos e orçamento de materiais, pronto para fabricação.</dd>
+            </dl>
+            <ul class="tags tags--small"><li>ASTM E466</li><li>Dimensionamento</li><li>Sensor magnético</li></ul>
+          </article>
+
+          <article class="project">
+            <span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#i-disc"/></svg></span>
+            <p class="project__meta">APS · Engenharia Mecânica · UNIP · 2020</p>
+            <h3>Abrasômetro com rebolo de carbeto de silício</h3>
+            <dl>
+              <dt>Desafio</dt>
+              <dd>Projetar um abrasômetro de acordo com a norma ASTM G65 com custo acessível.</dd>
+              <dt>Solução da equipe</dt>
+              <dd>Trocamos o rebolo de borracha, mais comum, por um de carbeto de silício. Em vez de um motorredutor com inversor (cerca de R$ 2.300), adotamos um motor WEG de 1 cv com redução por polias até os 200 rpm exigidos, e dimensionamos o sistema de aplicação de força e o eixo à torção.</dd>
+              <dt>Resultado</dt>
+              <dd>Projeto e orçamento com fornecedores definidos para a fabricação no semestre seguinte.</dd>
+            </dl>
+            <ul class="tags tags--small"><li>ASTM G65</li><li>Transmissão por polias</li><li>Ciência dos materiais</li></ul>
+          </article>
+
+          <article class="project">
+            <span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#i-pill"/></svg></span>
+            <p class="project__meta">Técnico em Mecatrônica · SENAI · 2018</p>
+            <h3>Dosador automático de remédios</h3>
+            <dl>
+              <dt>Desafio</dt>
+              <dd>Ajudar pessoas, principalmente idosas, a tomar os medicamentos nos horários certos.</dd>
+              <dt>Solução da equipe</dt>
+              <dd>Projeto em parceria com o curso de Eletroeletrônica: um dispositivo programável em que um motor posiciona o compartimento certo e outro libera o remédio na gaveta, com aviso por buzzer e LED. Modelamos as peças no Inventor e estruturamos a programação com fluxogramas.</dd>
+              <dt>Resultado</dt>
+              <dd>Protótipo concebido com a metodologia de ensino baseada em problemas, do esboço à integração entre mecânica, eletrônica e programação.</dd>
+            </dl>
+            <ul class="tags tags--small"><li>Mecatrônica</li><li>Inventor</li><li>Automação</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJETOS PESSOAIS -->
-    <section id="pessoais" class="section">
+    <section id="pessoais" class="section section--alt">
       <div class="wrap">
         <h2>Projetos pessoais de tecnologia</h2>
         <p class="section__intro">Projetos que desenvolvo por conta própria para aprender e testar novas tecnologias.</p>
@@ -358,7 +454,7 @@
     </section>
 
     <!-- HABILIDADES -->
-    <section id="habilidades" class="section section--alt">
+    <section id="habilidades" class="section">
       <div class="wrap">
         <h2>Habilidades</h2>
         <div class="skills">
@@ -394,7 +490,8 @@
           <article class="skill">
             <h3><span class="ico-badge ico-badge--sm"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span>Tecnologia e automação</h3>
             <ul>
-              <li>Python e PyQt6 aplicados a soluções próprias</li>
+              <li>Python, PyQt5 e PyQt6 aplicados a soluções próprias</li>
+              <li>C++ para Arduino e comunicação serial</li>
               <li>SAP GUI Scripting</li>
               <li>Playwright e Selenium</li>
               <li>Git e GitHub</li>
@@ -405,6 +502,7 @@
           <article class="skill">
             <h3><span class="ico-badge ico-badge--sm"><svg class="ico" aria-hidden="true"><use href="#i-ruler"/></svg></span>Engenharia e projeto</h3>
             <ul>
+              <li>Projeto e dimensionamento de máquinas</li>
               <li>Autodesk Inventor 2D e 3D</li>
               <li>AutoCAD</li>
               <li>FluidSim (pneumática e hidráulica)</li>
@@ -454,7 +552,7 @@
     </section>
 
     <!-- EXPERIÊNCIA -->
-    <section id="experiencia" class="section">
+    <section id="experiencia" class="section section--alt">
       <div class="wrap">
         <h2>Experiência</h2>
         <ol class="timeline">
@@ -511,7 +609,7 @@
     </section>
 
     <!-- FORMAÇÃO -->
-    <section id="formacao" class="section section--alt">
+    <section id="formacao" class="section">
       <div class="wrap">
         <h2>Formação</h2>
         <div class="edu">
@@ -547,10 +645,10 @@
         <h2>Vamos conversar?</h2>
         <p>Estou aberto a oportunidades em engenharia de manutenção, processos, confiabilidade e transformação digital.</p>
         <div class="hero__actions">
+          <a class="btn btn--whatsapp" href="https://wa.me/5511959412747?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Victor%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Conversar no WhatsApp</a>
           <a class="btn btn--primary" href="mailto:jvictor.alves.carvalho@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>jvictor.alves.carvalho@gmail.com</a>
           <a class="btn btn--light" href="https://www.linkedin.com/in/jo%C3%A3o-victor-alves-carvalho-48811b179/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
           <a class="btn btn--light" href="docs/curriculo-joao-victor-alves-carvalho.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Baixar currículo (PDF)</a>
-          <a class="btn btn--whatsapp" href="https://wa.me/5511959412747?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Victor%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Conversar no WhatsApp</a>
         </div>
       </div>
     </section>

@@ -52,6 +52,13 @@
       <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
       <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 8.5c0 3.3 2.7 6 6 6l1-1.5-2-1-1 1c-1-.4-2.1-1.5-2.5-2.5l1-1-1-2-1.5 1Z"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6"/></symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+      <symbol id="i-file-code" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M10 13l-2 2 2 2M14 17l2-2-2-2"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-cable" viewBox="0 0 24 24"><path d="M4 9a2 2 0 0 1-2-2V5h6v2a2 2 0 0 1-2 2Z"/><path d="M3 5V3M7 5V3M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M17 21v-2M21 21v-2M22 19h-6v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2Z"/></symbol>
+      <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9V3z"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
       <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/><path d="M19 3v4M17 5h4"/></symbol>
@@ -325,8 +332,97 @@
       </div>
     </section>
 
+    <!-- ACADEMIC PROJECTS -->
+    <section id="academic" class="section">
+      <div class="wrap">
+        <h2>Academic projects</h2>
+        <p class="section__intro">Machines and prototypes I designed in teams during my degree and technical course, from calculations to integrating software and hardware.</p>
+
+        <article class="project project--featured project--academic">
+          <div class="featured__main">
+            <p class="project__meta"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg>Capstone project · Mechanical Engineering · UNIP · 2022</p>
+            <h3>Mini CNC lathe for teaching</h3>
+            <dl>
+              <dt>Challenge</dt>
+              <dd>Few schools can afford CNC lathes. The goal was to build a portable, low-cost mini CNC lathe for teaching, with visible components and guarding compliant with the Brazilian NR-12 machine safety standard.</dd>
+              <dt>My contribution</dt>
+              <dd>I hand-built the integration between software and machine: the serial communication between the <strong>Python (PyQt5)</strong> interface and the <strong>Arduino C++</strong> code. The interface connects to the Arduino, loads the G-code and sends one command at a time. The Arduino interprets each line, generates the stepper motor pulses for the X and Z axes, changes the tool on the 4-position turret and replies “Ok” to release the next command. The interface also guides machine setup, referencing each tool on the face and diameter of the part, and allows manual jogging of the axes.</dd>
+              <dt>Result</dt>
+              <dd>A working prototype with satisfactory axis repeatability and an estimated cost of R$ 8,920.70, about 51% below a comparable commercial mini CNC lathe (R$ 18,353.09).</dd>
+            </dl>
+            <ul class="tags tags--small">
+              <li>Python</li><li>PyQt5</li><li>pyserial</li><li>C++</li><li>Arduino</li><li>G-code</li><li>NEMA 23 stepper motors</li><li>NR-12</li>
+            </ul>
+          </div>
+          <dl class="featured__stats">
+            <div><dt>Python ↔ C++</dt><dd>serial integration built by hand</dd></div>
+            <div><dt>3</dt><dd>stepper motors: X axis, Z axis and tool turret</dd></div>
+            <div><dt>−51%</dt><dd>estimated cost versus a commercial model</dd></div>
+          </dl>
+          <div class="pipeline">
+            <p class="pipeline__label">How the code reaches the machine</p>
+            <ol class="pipeline__steps">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-file-code"/></svg><strong>G-code</strong><small>generated in the CAM simulation</small></li>
+              <li class="is-mine"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg><strong>Python interface</strong><small>PyQt5 · sends line by line</small></li>
+              <li class="is-mine"><svg class="ico" aria-hidden="true"><use href="#i-cable"/></svg><strong>USB serial</strong><small>command → “Ok”</small></li>
+              <li class="is-mine"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg><strong>Arduino in C++</strong><small>interprets and pulses</small></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-cog"/></svg><strong>Stepper motors</strong><small>X, Z axes and turret</small></li>
+            </ol>
+            <p class="pipeline__legend"><span></span>Steps I developed</p>
+          </div>
+        </article>
+
+        <div class="projects">
+          <article class="project">
+            <span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg></span>
+            <p class="project__meta">Supervised project · Mechanical Engineering · UNIP · 2021</p>
+            <h3>Rotating bending fatigue testing machine</h3>
+            <dl>
+              <dt>Challenge</dt>
+              <dd>Design a fatigue testing machine following the ASTM E466 standard, ready to be built.</dd>
+              <dt>Team solution</dt>
+              <dd>We sized the motor, shafts, bearings, loading system and structure. Key features were loading through a trapezoidal threaded rod with a machined nut, a motor base that moves and trips a micro switch when the specimen breaks, and a magnetic-sensor cycle counter instead of an analog one.</dd>
+              <dt>Result</dt>
+              <dd>A complete design, with drawings and a materials budget, ready for manufacturing.</dd>
+            </dl>
+            <ul class="tags tags--small"><li>ASTM E466</li><li>Machine sizing</li><li>Magnetic sensor</li></ul>
+          </article>
+
+          <article class="project">
+            <span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#i-disc"/></svg></span>
+            <p class="project__meta">Supervised project · Mechanical Engineering · UNIP · 2020</p>
+            <h3>Abrasion tester with silicon carbide wheel</h3>
+            <dl>
+              <dt>Challenge</dt>
+              <dd>Design an abrasion tester per the ASTM G65 standard at an affordable cost.</dd>
+              <dt>Team solution</dt>
+              <dd>We replaced the usual rubber wheel with a silicon carbide one. Instead of a gearmotor with an inverter (around R$ 2,300), we used a 1 hp WEG motor with a pulley reduction down to the required 200 rpm, and sized the loading system and the shaft for torsion.</dd>
+              <dt>Result</dt>
+              <dd>Design and supplier quotes defined for manufacturing in the following semester.</dd>
+            </dl>
+            <ul class="tags tags--small"><li>ASTM G65</li><li>Pulley drive</li><li>Materials science</li></ul>
+          </article>
+
+          <article class="project">
+            <span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#i-pill"/></svg></span>
+            <p class="project__meta">Mechatronics Technician · SENAI · 2018</p>
+            <h3>Automatic medication dispenser</h3>
+            <dl>
+              <dt>Challenge</dt>
+              <dd>Help people, especially the elderly, take their medication at the right times.</dd>
+              <dt>Team solution</dt>
+              <dd>A joint project with the Electronics course: a programmable device in which one motor positions the right compartment and another drops the pill into a drawer, with a buzzer and LED alert. We modeled the parts in Inventor and structured the program with flowcharts.</dd>
+              <dt>Result</dt>
+              <dd>A prototype designed with problem-based learning, from sketches to integrating mechanics, electronics and programming.</dd>
+            </dl>
+            <ul class="tags tags--small"><li>Mechatronics</li><li>Inventor</li><li>Automation</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- PERSONAL PROJECTS -->
-    <section id="personal" class="section">
+    <section id="personal" class="section section--alt">
       <div class="wrap">
         <h2>Personal technology projects</h2>
         <p class="section__intro">Projects I build on my own to learn and try out new technologies.</p>
@@ -357,7 +453,7 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="section section--alt">
+    <section id="skills" class="section">
       <div class="wrap">
         <h2>Skills</h2>
         <div class="skills">
@@ -393,7 +489,8 @@
           <article class="skill">
             <h3><span class="ico-badge ico-badge--sm"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span>Technology and automation</h3>
             <ul>
-              <li>Python and PyQt6 applied to my own solutions</li>
+              <li>Python, PyQt5 and PyQt6 applied to my own solutions</li>
+              <li>C++ for Arduino and serial communication</li>
               <li>SAP GUI Scripting</li>
               <li>Playwright and Selenium</li>
               <li>Git and GitHub</li>
@@ -404,6 +501,7 @@
           <article class="skill">
             <h3><span class="ico-badge ico-badge--sm"><svg class="ico" aria-hidden="true"><use href="#i-ruler"/></svg></span>Engineering and design</h3>
             <ul>
+              <li>Machine design and sizing</li>
               <li>Autodesk Inventor 2D and 3D</li>
               <li>AutoCAD</li>
               <li>FluidSim (pneumatics and hydraulics)</li>
@@ -453,7 +551,7 @@
     </section>
 
     <!-- EXPERIENCE -->
-    <section id="experience" class="section">
+    <section id="experience" class="section section--alt">
       <div class="wrap">
         <h2>Experience</h2>
         <ol class="timeline">
@@ -510,7 +608,7 @@
     </section>
 
     <!-- EDUCATION -->
-    <section id="education" class="section section--alt">
+    <section id="education" class="section">
       <div class="wrap">
         <h2>Education</h2>
         <div class="edu">
@@ -545,10 +643,10 @@
         <h2>Let's talk</h2>
         <p>I am open to opportunities in maintenance engineering, processes, reliability and digital transformation.</p>
         <div class="hero__actions">
+          <a class="btn btn--whatsapp" href="https://wa.me/5511959412747?text=Hi%20Jo%C3%A3o%20Victor%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
           <a class="btn btn--primary" href="mailto:jvictor.alves.carvalho@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>jvictor.alves.carvalho@gmail.com</a>
           <a class="btn btn--light" href="https://www.linkedin.com/in/jo%C3%A3o-victor-alves-carvalho-48811b179/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
           <a class="btn btn--light" href="../docs/curriculo-joao-victor-alves-carvalho.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download résumé (PDF, Portuguese)</a>
-          <a class="btn btn--whatsapp" href="https://wa.me/5511959412747?text=Hi%20Jo%C3%A3o%20Victor%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
         </div>
       </div>
     </section>
