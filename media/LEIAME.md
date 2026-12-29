@@ -5,8 +5,9 @@ Coloque aqui **um** destes arquivos, com exatamente este nome:
 - `automacao-sap.mp4` (recomendado: mais leve e com melhor qualidade)
 - `automacao-sap.webm`
 - `automacao-sap.gif`
+- `automacao-sap.webp`
 
-O site detecta o arquivo sozinho e o exibe no lugar da ilustração animada, nas versões em português e em inglês.
+O site detecta o arquivo sozinho e o exibe no lugar da ilustração animada, na página do Meridian, em português e em inglês.
 
 Dicas:
 - Use dados fictícios e não mostre nomes de clientes, números de ordens ou outras informações internas.
