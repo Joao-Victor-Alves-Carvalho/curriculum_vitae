@@ -137,7 +137,7 @@ def acoes(p, com_projetos=True):
     cv = botao("btn--primary btn--grande", R + C.PDF, "download", _("Baixar currículo (PDF)", "Download résumé (PDF, in Portuguese)"), " download")
     pr = botao("btn--grande", "#" + p.ids()["destaques"], "briefcase", _("Explorar os projetos", "Explore the projects")) if com_projetos else ""
     return (f'<div class="acoes">{cv}{pr}</div><div class="contatos">'
-            + botao("btn--mini", p.zap(), "whatsapp", "WhatsApp", fora) + botao("btn--mini", C.LINKEDIN, "linkedin", "LinkedIn", fora)
+            + botao("btn--mini btn--zap", p.zap(), "whatsapp", "WhatsApp", fora) + botao("btn--mini", C.LINKEDIN, "linkedin", "LinkedIn", fora)
             + botao("btn--mini", "mailto:" + C.EMAIL, "mail", "E-mail" if p.lang == "pt" else "Email") + "</div>")
 
 

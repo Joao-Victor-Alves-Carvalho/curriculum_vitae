@@ -66,9 +66,12 @@ figcaption { font-size: .92rem; color: var(--muted); margin-top: 14px; max-width
 .btn--light:hover { background: var(--surface); border-color: var(--laranja); }
 .btn--grande { padding: 16px 26px; font-size: 1.02rem; }
 .btn--mini { padding: 10px 16px; font-size: .92rem; border-color: rgba(255,255,255,.2); }
+.btn--zap { background: #25d366; border-color: transparent; color: #052412; padding: 13px 24px; font-size: 1.02rem; font-weight: 700; box-shadow: 0 8px 26px rgba(37,211,102,.32); }
+.btn--zap .ico { width: 1.3em; height: 1.3em; }
+.btn--zap:hover { background: #3ee07b; border-color: transparent; box-shadow: 0 12px 34px rgba(37,211,102,.45); }
 .btn[aria-disabled="true"] { opacity: .6; pointer-events: none; }
 .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
-.contatos { display: flex; flex-wrap: wrap; gap: 10px; }
+.contatos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
 /* ---------- 2. Topo ---------- */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); z-index: 120; }
@@ -516,7 +519,7 @@ img.capa { width: 68%; object-fit: cover; opacity: .62; }
   .brand span { display: none; }
   .hero__cargo span { display: block; margin: 2px 0 0; padding: 0; border: 0; }
   .retrato { width: min(272px, 80%); } .cadeia li { padding-inline: 5px; font-size: .8rem; } .cadeia strong { font-size: .95rem; }
-  .acoes .btn, .console__pe .btn { width: 100%; } .contatos .btn { flex: 1; padding: 11px 8px; gap: 7px; font-size: .88rem; }
+  .acoes .btn, .console__pe .btn { width: 100%; } .contatos .btn { flex: 1; padding: 11px 8px; gap: 7px; font-size: .88rem; } .contatos .btn--zap { flex: 1 0 100%; padding: 14px; font-size: 1.02rem; gap: 10px; }
   .console .nos, .caso__c .console .nos { grid-template-columns: minmax(0, 1fr); gap: 18px; } .console .nos li + li::before { width: 2px; height: 18px; right: auto; left: 30px; top: -19px; background: repeating-linear-gradient(#6f8fb8 0 5px, transparent 5px 9px); }
   .console th:nth-child(2), .console td:nth-child(2) { display: none; } .console th, .console td { padding: 12px 6px; font-size: .9rem; } .console :is(th, td):first-child { padding-left: 14px; } .console__pe { flex-direction: column; align-items: stretch; min-height: 150px; }
   .numeros { grid-template-columns: 1fr 1fr; } .numeros p:first-child { grid-column: 1 / -1; }
