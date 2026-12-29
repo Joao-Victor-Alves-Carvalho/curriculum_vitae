@@ -109,8 +109,8 @@ def simulador(_):
     pronto = perfil([37.5] * 20 + [50] * 40 + [75] * 30)
     cod = "".join(f"<li>{l}</li>" for l in PROGRAMA)
     no = lambda i, k, t, x: f'<li data-no="{k}">{ic(i)}<strong>{t}</strong><span>{x}</span></li>'
-    serial = "\n".join(f"→ {l}\n← {'Ferramenta 1 definida' if l[0] == 'T' else 'Ok'}" for l in PROGRAMA[-2:])
-    return f'''<div class="sim-torno" data-torno data-roda="{_("Executar o programa", "Run the program")}" data-pausa="{_("Pausar", "Pause")}" data-segue="{_("Continuar", "Resume")}">
+    serial = "\n".join(f"→ {l}\n← {_('Ferramenta 1 definida', 'Tool 1 set') if l[0] == 'T' else 'Ok'}" for l in PROGRAMA[-2:])
+    return f'''<div class="sim-torno" data-torno data-ferramenta="{_("Ferramenta 1 definida", "Tool 1 set")}" data-roda="{_("Executar o programa", "Run the program")}" data-pausa="{_("Pausar", "Pause")}" data-segue="{_("Continuar", "Resume")}">
 <ol class="nos nos--4">{no("monitor", "py", _("Interface em Python", "Python interface"), _("lê o código G e envia uma linha", "reads the G-code and sends one line"))}{no("cable", "serial", _("Comunicação serial", "Serial link"), _("leva o comando e traz o “Ok”", "carries the command, returns the “Ok”"))}{no("cpu", "ino", _("Arduino em C++", "Arduino in C++"), _("interpreta e gera os pulsos", "interprets and generates the pulses"))}{no("cog", "motor", _("Motores de passo", "Stepper motors"), _("movem os eixos X e Z", "move the X and Z axes"))}</ol>
 <div class="sim-torno__g">
 <div class="sim-torno__m"><svg viewBox="0 0 720 384" role="img" aria-label="{_("Vista superior simplificada do torno: a ferramenta avança e forma uma peça com três diâmetros", "Simplified top view of the lathe: the tool advances and shapes a part with three diameters")}">
@@ -124,7 +124,7 @@ def simulador(_):
 <path class="tr-peca" data-peca fill="url(#aco)" d="{pronto}"/><path class="tr-eixo" d="M200 150H712"/>
 <rect x="60" y="338" width="600" height="12" rx="4" fill="#2a3850"/><rect x="60" y="362" width="600" height="8" rx="4" fill="#2a3850"/>
 <g data-carro transform="translate(210 250)"><rect x="-26" y="42" width="52" height="100" rx="5" fill="#6b7a91"/><rect x="-9" y="10" width="18" height="40" rx="2" fill="#39475d"/><path d="M-9 14L0 0L9 14z" fill="{AMBAR}"/><circle class="tr-ponta" r="9"/></g><rect data-base x="-58" y="328" width="116" height="58" rx="7" fill="url(#carc)" transform="translate(210 0)"/></svg>
-<dl class="dro"><div><dt>X</dt><dd data-x>Ø 40,0</dd></div><div><dt>Z</dt><dd data-z>5,0</dd></div></dl></div>
+<dl class="dro"><div><dt>X</dt><dd data-x>Ø {_("40,0", "40.0")}</dd></div><div><dt>Z</dt><dd data-z>{_("5,0", "5.0")}</dd></div></dl></div>
 <div class="sim-torno__c"><p>{_("Programa", "Program")}</p><ol class="gcode" data-codigo tabindex="0" aria-label="{_("Linhas do código G", "G-code lines")}">{cod}</ol><p>{_("Monitor serial", "Serial monitor")}</p><pre role="log" aria-live="off" data-serial tabindex="0" aria-label="{_("Monitor serial", "Serial monitor")}">{serial}</pre></div></div>
 <div class="sim-torno__b"><button type="button" class="btn btn--primary" data-b="roda">{_("Executar o programa", "Run the program")}</button><button type="button" class="btn" data-b="passo">{_("Enviar uma linha", "Send one line")}</button><button type="button" class="btn" data-b="zera">{_("Reiniciar", "Reset")}</button></div>
 {selo(_("Simulação criada para esta página. Mostra a lógica da comunicação que desenvolvi, em escala simplificada.", "Simulation created for this page. It shows the logic of the communication I developed, at a simplified scale."), "cog")}</div>'''

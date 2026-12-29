@@ -134,7 +134,7 @@ def botao(cls, href, icone, texto, extra=""):
 def acoes(p, com_projetos=True):
     _, R = p._, p.R
     fora = ' target="_blank" rel="noopener"'
-    cv = botao("btn--primary btn--grande", R + C.PDF, "download", _("Baixar currículo (PDF)", "Download résumé (PDF, in Portuguese)"), " download")
+    cv = botao("btn--primary btn--grande", R + C.PDF, "download", _("Baixar currículo (PDF)", "Download resume (PDF, in Portuguese)"), " download")
     pr = botao("btn--grande", "#" + p.ids()["destaques"], "briefcase", _("Explorar os projetos", "Explore the projects")) if com_projetos else ""
     return (f'<div class="acoes">{cv}{pr}</div><div class="contatos">'
             + botao("btn--mini btn--zap", p.zap(), "whatsapp", "WhatsApp", fora) + botao("btn--mini", C.LINKEDIN, "linkedin", "LinkedIn", fora)

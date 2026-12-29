@@ -26,7 +26,7 @@ def meridian(_, R):
     passos = [_("Lendo dados da planilha Excel", "Reading data from the Excel sheet"), _("Abrindo a transação no SAP", "Opening the SAP transaction"), _("Preenchendo os campos", "Filling in the fields"), _("Validando as informações", "Validating the information"), _("Etapa concluída", "Step completed")]
     lis = "".join(f'<li style="--i:{i}">{ic("check")}<span>{p}</span></li>' for i, p in enumerate(passos))
     midia = (f'<figure class="media-slot" data-media="{R}media/automacao-sap" data-label="{_("Vídeo da automação supervisionada no SAP", "Video of the supervised SAP automation")}">'
-             f'<div class="media-slot__head"><h3>{_("Automação supervisionada no SAP", "Supervised SAP automation")}</h3></div><div class="media-slot__frame"><div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><p>automacao-sap</p></div>'
+             f'<div class="media-slot__head"><h3>{_("Automação supervisionada no SAP", "Supervised SAP automation")}</h3></div><div class="media-slot__frame"><div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><p>{_("automacao-sap", "sap-automation")}</p></div>'
              f'<div class="media-slot__content"><div class="media-placeholder"><span class="media-placeholder__tag">{_("Ilustração", "Illustration")}</span><ol class="auto-steps">{lis}</ol></div></div></div>'
              f'<figcaption>{_("Sequência de uma automação que lê uma planilha Excel e executa etapas no SAP, com acompanhamento de uma pessoa.", "Sequence of an automation that reads an Excel spreadsheet and runs steps in SAP, followed by a person.")}</figcaption></figure>')
     return dict(arquitetura=arq, video=midia)

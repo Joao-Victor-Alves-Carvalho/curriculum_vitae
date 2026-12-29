@@ -160,7 +160,7 @@
       txt.replace(/([XZ])(-?\d+)/g, function (_t, e, v) { m[e] = +v; });
       if (txt[0] === 'T') await esperar(450); else await mover(m.X, m.Z, txt.indexOf('G01') === 0, eu);
       if (eu !== corrida) return;
-      escrever('← ' + (txt[0] === 'T' ? 'Ferramenta 1 definida' : 'Ok')); no('serial'); await esperar(150);
+      escrever('← ' + (txt[0] === 'T' ? box.dataset.ferramenta : 'Ok')); no('serial'); await esperar(150);
       if (eu !== corrida) return;
       i++; ocupado = false;
       if (i >= linhas.length) { rodando = false; svg.classList.remove('liga'); no(''); rotulo(); }
