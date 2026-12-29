@@ -23,25 +23,13 @@ def meridian(_, R):
            + col("users", _("Decisão humana", "Human decision"), [_("Conferência", "Review"), _("Acompanhamento", "Supervision")], "is-key")
            + col("zap", _("Ações", "Actions"), [_("Etapas no SAP", "Steps in SAP"), _("Propostas e planilhas", "Proposals and spreadsheets")])
            + f'</ol><figcaption>{_("Visão simplificada. As ações no SAP são sempre supervisionadas por uma pessoa.", "Simplified view. Actions in SAP are always supervised by a person.")}</figcaption></figure>')
-    linhas = [("EQ-001", _("Cliente A", "Customer A"), _("Revisão anual", "Annual overhaul"), "ok"), ("EQ-002", _("Cliente A", "Customer A"), _("Inspeção", "Inspection"), "ok"),
-              ("EQ-003", _("Cliente B", "Customer B"), "—", "erro"), ("EQ-004", _("Cliente C", "Customer C"), _("Preventiva", "Preventive"), "ok")]
-    trs = "".join(f'<tr data-r="{r}"><td>{a}</td><td>{b}</td><td>{c}</td><td class="demo__st" data-ok="{_("Validado", "Validated")}" data-erro="{_("Falta o tipo de serviço", "Service type missing")}" data-feito="{_("Concluído", "Done")}" data-fora="{_("Fora do lote", "Left out")}">{_("Aguardando", "Waiting")}</td></tr>' for a, b, c, r in linhas)
-    msgs = [_("Quatro solicitações carregadas da planilha.", "Four requests loaded from the spreadsheet."),
-            _("Validação concluída: 3 prontas e 1 com dado faltando. O sistema para e espera a sua decisão.", "Validation complete: 3 ready and 1 with missing data. The system stops and waits for your decision."),
-            _("Você autorizou. As 3 solicitações válidas foram executadas e a outra ficou separada para correção.", "You approved. The 3 valid requests were executed and the other was set aside for correction.")]
-    bts = [_("Validar os dados", "Validate the data"), _("Autorizar a execução", "Approve execution"), _("Recomeçar", "Start over")]
-    dd = "".join(f' data-m{i}="{m}"' for i, m in enumerate(msgs)) + "".join(f' data-b{i}="{b}"' for i, b in enumerate(bts))
-    demo = (f'<div class="bloco"><h3>{_("Experimente a automação supervisionada", "Try the supervised automation")}</h3>'
-            f'<div class="demo" data-demo{dd}><div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><p>{_("simulação", "simulation")}</p></div>'
-            f'<div class="tab-rolar" tabindex="0" role="region" aria-label="{_("Solicitações da simulação", "Simulation requests")}"><table><thead><tr><th>{_("Equipamento", "Equipment")}</th><th>{_("Cliente", "Customer")}</th><th>{_("Serviço", "Service")}</th><th>{_("Situação", "Status")}</th></tr></thead><tbody>{trs}</tbody></table></div>'
-            f'<div class="demo__pe"><p aria-live="polite">{msgs[0]}</p><button type="button" class="btn btn--primary">{bts[0]}</button></div></div>{ficticio(_)}</div>')
     passos = [_("Lendo dados da planilha Excel", "Reading data from the Excel sheet"), _("Abrindo a transação no SAP", "Opening the SAP transaction"), _("Preenchendo os campos", "Filling in the fields"), _("Validando as informações", "Validating the information"), _("Etapa concluída", "Step completed")]
     lis = "".join(f'<li style="--i:{i}">{ic("check")}<span>{p}</span></li>' for i, p in enumerate(passos))
     midia = (f'<figure class="media-slot" data-media="{R}media/automacao-sap" data-label="{_("Vídeo da automação supervisionada no SAP", "Video of the supervised SAP automation")}">'
              f'<div class="media-slot__head"><h3>{_("Automação supervisionada no SAP", "Supervised SAP automation")}</h3></div><div class="media-slot__frame"><div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><p>automacao-sap</p></div>'
              f'<div class="media-slot__content"><div class="media-placeholder"><span class="media-placeholder__tag">{_("Ilustração", "Illustration")}</span><ol class="auto-steps">{lis}</ol></div></div></div>'
              f'<figcaption>{_("Sequência de uma automação que lê uma planilha Excel e executa etapas no SAP, com acompanhamento de uma pessoa.", "Sequence of an automation that reads an Excel spreadsheet and runs steps in SAP, followed by a person.")}</figcaption></figure>')
-    return arq + demo + midia
+    return dict(arquitetura=arq, video=midia)
 
 
 PY = '''import serial
@@ -103,7 +91,7 @@ def torno(_, R):
           ("torno-torre", 423, 522, _("Torre de ferramentas com 4 posições", "Tool turret with 4 positions")), ("torno-montagem", 1100, 681, _("Montagem antes da pintura", "Assembly before painting")),
           ("torno-usinagem", 1100, 628, _("Interior depois da pintura", "Interior after painting")), ("torno-quadro", 719, 1027, _("Interior do painel elétrico", "Inside the electrical panel"))]
     gal = f'<div class="bloco bloco--livre"><h3>{_("Fotos da construção", "Construction photos")}</h3><div class="fotos">' + "".join(foto(R, n + ".webp", w, h, alt, amp) for n, w, h, alt in fs) + "</div></div>"
-    return pipe + f'<div class="studio">{cad}{cod}</div>' + gal + custo
+    return dict(integracao=pipe + f'<div class="studio">{cad}{cod}</div>', fotos=gal, custo=custo)
 
 
 def tabela(titulo, cab, linhas, legenda, _, fict=True):
@@ -177,4 +165,4 @@ def calendario(_, R):
             f'<details class="dados"><summary>{_("Ver os números da simulação", "See the simulation numbers")}</summary><div class="tab-rolar" tabindex="0" role="region" aria-label="{_("Números da simulação", "Simulation numbers")}"><table class="tab"><thead><tr><th scope="col">{sem}</th><th scope="col">{A}</th><th scope="col">{D}</th></tr></thead><tbody>{linhas}</tbody></table></div></details>{ficticio(_)}</figure>')
 
 
-EVIDENCIAS = dict(meridian=meridian, torno=torno, irm=irm, oficina=oficina, estoque=estoque, calendario=calendario)
+EVIDENCIAS = dict(meridian=meridian, torno=torno, irm=lambda _, R: dict(tabela=irm(_, R)), oficina=lambda _, R: dict(tabela=oficina(_, R)), estoque=lambda _, R: dict(tabela=estoque(_, R)), calendario=lambda _, R: dict(semanas=calendario(_, R)))

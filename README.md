@@ -18,7 +18,8 @@ Não edite os arquivos `.html` diretamente: a próxima geração apaga a mudanç
 | O que mudar | Onde |
 | --- | --- |
 | Textos, projetos, experiência, links | `fonte/conteudo.py` |
-| Diagramas, simulações e fotos dos estudos de caso | `fonte/evidencias.py` |
+| Demonstrações, simulações e visuais dos projetos | `fonte/cenas.py` |
+| Diagramas, tabelas e fotos dos estudos de caso | `fonte/evidencias.py` |
 | Ilustrações de "Além da engenharia" | `fonte/ilustracoes.py` |
 | Estrutura das páginas e metadados | `fonte/gerar.py` |
 | Aparência | `style.css` |
@@ -28,9 +29,9 @@ Não edite os arquivos `.html` diretamente: a próxima geração apaga a mudanç
 
 Substitua `img/joao-victor.jpg` por uma imagem quadrada com o mesmo nome (800 × 800 px ou mais, até 200 KB). As imagens `img/compartilhar.jpg` e `img/share.jpg`, que aparecem ao enviar o link, também mostram a foto e precisam ser refeitas.
 
-## Adicionar o vídeo da automação
+## Adicionar vídeos
 
-Envie `automacao-sap.mp4` (ou `.webm`, `.gif`, `.webp`) para a pasta `media/`. Ele substitui a ilustração na página do Meridian. Use somente dados fictícios e até 10 MB.
+Envie para a pasta `media/` um arquivo `.mp4`, `.webm`, `.gif` ou `.webp`. Com o nome `meridian`, ele aparece na página principal. Com o nome `automacao-sap`, substitui a ilustração no estudo de caso. Use somente dados fictícios e até 10 MB.
 
 ## Documentos
 
