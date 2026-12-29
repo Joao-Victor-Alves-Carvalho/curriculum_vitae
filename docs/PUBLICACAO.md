@@ -2,10 +2,15 @@
 
 | Versão | Branch | Situação |
 | --- | --- | --- |
+<<<<<<< Updated upstream
 | 3.0 | `feat/portfolio-v3-immersive` | Beta. Só vai para a `main` com aprovação do João Victor |
 | 2.0 | `main` | Publicada em https://joao-victor-alves-carvalho.github.io/curriculum_vitae/ |
 | 2.0 | `backup/v2.0` | Cópia de segurança (commit `777e1b4`). Não apague |
 | 1.0 | `backup/v1.0` | Cópia de segurança (commit `feca989`). Não apague |
+=======
+| 3.0 | `feat/portfolio-v3-immersive` | Branch de desenvolvimento da V3 |
+| 1.0 | `backup/v1.0` | Cópia do site anterior (commit `feca989`). Não apague esta branch |
+>>>>>>> Stashed changes
 
 O GitHub Pages publica o conteúdo da `main`. Cada envio para ela atualiza o site em 1 a 2 minutos.
 
