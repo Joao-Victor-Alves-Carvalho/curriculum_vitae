@@ -261,6 +261,39 @@ def dados(_):
     }
     d["ordem_casos"] = ["meridian", "torno", "irm", "oficina", "estoque", "calendario"]
 
+    # ------------------------------------------------------- cenas da página inicial (V3)
+    # Cada bloco: lista de (rótulo, texto), sempre visível, sem precisar abrir nada.
+    PB, MI, SO, RE, ES = _("Problema", "Problem"), _("Minha contribuição", "My contribution"), _("Solução", "Solution"), _("Resultado", "Result"), _("Estado atual", "Current status")
+    d["cenas"] = {
+        "meridian": [(PB, _("Informações espalhadas entre sistemas e planilhas, e muitas etapas manuais e repetitivas no SAP.", "Information scattered across systems and spreadsheets, and many manual, repetitive steps in SAP.")),
+                     (MI, _("Idealizei o sistema, defini as regras de negócio e a arquitetura e desenvolvi a aplicação.", "I conceived the system, defined the business rules and architecture and developed the application.")),
+                     (SO, _("Um software desktop que reúne os dados, confere antes de agir e executa etapas no SAP com uma pessoa no comando.", "A desktop application that gathers the data, checks before acting and runs SAP steps with a person in charge.")),
+                     (ES, _("Aplicação funcional em fase piloto, com autorização da liderança para continuar. O ganho de tempo ainda não foi medido.", "A working application in the pilot phase, with management approval to continue. Time savings have not been measured yet."))],
+        "torno": [(PB, _("Tornos CNC são caros e ficam presos à oficina. Muitos estudantes se formam sem ver um funcionar.", "CNC lathes are expensive and stay in the workshop. Many students graduate without seeing one work.")),
+                  (SO, _("Um torno portátil, com os componentes à vista, comandado por um programa que conversa com a máquina linha a linha.", "A portable lathe with visible components, controlled by a program that talks to the machine line by line.")),
+                  (RE, _("Protótipo construído, com software, painel, eixos e torre integrados. O sistema de eixos funcionou. O inversor do motor principal veio com defeito de fábrica.", "Prototype built, with software, panel, axes and turret integrated. The axis system worked. The main motor drive had a factory defect."))],
+        "torno_eu": [_("Fiz manualmente a integração entre a interface em Python e o Arduino em C++.", "I hand-built the integration between the Python interface and the Arduino in C++."), _("Modelei a máquina completa no Autodesk Inventor.", "I modeled the complete machine in Autodesk Inventor.")],
+        "torno_equipe": [_("Pesquisa, dimensionamento dos componentes e compra dos materiais.", "Research, component sizing and material purchasing."), _("Construção da estrutura, montagem e simulação de usinagem.", "Frame construction, assembly and machining simulation.")],
+        "calendario": [(PB, _("As revisões anuais se acumulam em algumas épocas: equipes sobrecarregadas em umas semanas e folga em outras.", "Annual overhauls pile up at certain times: teams overloaded in some weeks and idle in others.")),
+                       (MI, _("Defini os critérios, simulei cenários e montei o calendário em Excel.", "I defined the criteria, simulated scenarios and built the calendar in Excel.")),
+                       (ES, _("Proposta elaborada em 2026. Os ganhos só poderão ser medidos com a execução em 2027.", "Proposal prepared in 2026. Gains can only be measured once it is carried out in 2027."))],
+        "regras": [("52", _("semanas no horizonte de planejamento", "weeks in the planning horizon")), (_("± 30 dias", "± 30 days"), _("de tolerância em torno da data prevista", "of tolerance around the due date")), (_("1 visita", "1 visit"), _("para todos os equipamentos do mesmo cliente", "for all equipment from the same customer"))],
+        "estoque": [(PB, _("Peças em excesso ocupavam espaço e capital. Outras faltavam ou nem existiam no estoque.", "Excess parts took up space and capital. Others were short or not in stock at all.")),
+                    (MI, _("Conduzi a revisão sozinho: levantei o estoque, comparei com o consumo e ajustei as quantidades com a liderança e a manutenção.", "I led the review on my own: I surveyed the stock, compared it with consumption and adjusted the quantities with management and maintenance.")),
+                    (RE, _("Maior disponibilidade de componentes e melhora de indicadores de manutenção.", "Higher component availability and improved maintenance KPIs."))],
+        "oficina": [(PB, _("O setor que revisa componentes internamente tinha paredes e piso desgastados, ferramentas desatualizadas e documentos sem organização.", "The area that overhauls components in-house had worn walls and floor, outdated tools and unorganized documents.")),
+                    (MI, _("Desenvolvi o projeto com um mecânico, pedi orçamentos, comprei as ferramentas e acompanhei até a entrega.", "I developed the project with a mechanic, requested quotes, purchased the tools and followed it through to delivery.")),
+                    (RE, _("Oficina entregue e bem recebida pela equipe de manutenção.", "Workshop delivered and well received by the maintenance team."))],
+        "irm": [(PB, _("As intervenções rápidas precisavam de estrutura, e havia conjuntos reserva com revisão pendente.", "Rapid interventions needed structure, and some spare assemblies had pending overhauls.")),
+                (MI, _("Implantei os planos de Intervenção Rápida de Manutenção (IRM) e de TRF, organizei os componentes no sistema e priorizei as revisões.", "I implemented the Rapid Maintenance Intervention (IRM) and TRF plans, organized the components in the system and prioritized the overhauls.")),
+                (RE, _("Contribuição para reduzir o tempo de parada e aumentar a confiabilidade dos equipamentos.", "Contribution to reducing downtime and increasing equipment reliability."))],
+        "apps": {
+            "miller": [_("Conversas com personagens em situações reais", "Conversations with characters in real situations"), _("Repetição espaçada, escuta, fala e escrita", "Spaced repetition, listening, speaking and writing"), _("Inglês, com francês e italiano em construção", "English, with French and Italian under construction")],
+            "alimentar": [_("Metas que mudam com o treino do dia", "Targets that change with the day’s training"), _("Calorias, macros, vitaminas e minerais", "Calories, macros, vitamins and minerals"), _("Plano da semana e lista de compras", "Weekly plan and shopping list")],
+            "sirene": [_("Partituras em cascata, com teclado MIDI ou na tela", "Falling-note scores, with a MIDI or on-screen keyboard"), _("Afinador e exercícios de voz pelo microfone", "Tuner and voice exercises using the microphone"), _("Aulas de teoria e percepção", "Theory and ear-training lessons")],
+        },
+    }
+
     # -------------------------------------------------------------- experiência
     P = lambda *ids: ids
     d["experiencia"] = [
@@ -369,6 +402,17 @@ def dados(_):
                      (_("Estado", "Status"), _("Em desenvolvimento, com 94 testes automatizados.", "In development, with 94 automated tests."))],
              tags=["React", "TypeScript", "Web Audio", "MIDI"]),
     ]
+
+    # Uma linha por projeto no índice
+    d["resumo_indice"] = {
+        "meridian": _("Planejamento operacional com Excel e SAP", "Operational planning with Excel and SAP"), "calendario": _("Revisões distribuídas em 52 semanas", "Overhauls spread over 52 weeks"),
+        "irm": _("Intervenções rápidas preparadas antes da parada", "Rapid interventions prepared before the stoppage"), "oficina": _("Espaço, ferramentas e documentação renovados", "Renewed space, tools and documentation"),
+        "estoque": _("Quantidades ajustadas ao consumo", "Quantities matched to consumption"), "transporte": _("Contrato, fornecedor e rotas", "Contract, supplier and routes"),
+        "apontamentos": _("Dados de produção confiáveis no SAP", "Reliable production data in SAP"), "dashboards": _("Power BI, Power Query e VBA", "Power BI, Power Query and VBA"),
+        "torno": _("Python e C++ movendo uma máquina real", "Python and C++ moving a real machine"), "fadiga": _("Máquina dimensionada e modelada em 3D", "Machine sized and modeled in 3D"),
+        "abrasometro": _("Ensaio de desgaste com custo acessível", "Affordable wear testing"), "dosador": _("Remédio na hora certa, com aviso", "Medication on time, with an alert"),
+        "miller": _("Idiomas em poucos minutos por dia", "Languages in a few minutes a day"), "alimentar": _("Metas e nutrientes do dia", "Daily targets and nutrients"), "sirene": _("Um espaço para estudar música", "A space for studying music"),
+    }
 
     # -------------------------------------------------------------- competências
     CONS, APL = _("Experiência consolidada", "Consolidated experience"), _("Aplicado em projetos", "Applied in projects")

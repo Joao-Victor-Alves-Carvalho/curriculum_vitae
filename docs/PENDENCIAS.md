@@ -23,7 +23,12 @@ Para divulgar qualquer número da Gerdau ou da Sotreq, confirme antes a autoriza
 - Vídeo da automação no SAP com dados fictícios.
 - Telas do Meridian com dados fictícios, se a empresa autorizar.
 - Fotos do dosador de remédios.
-- Telas dos aplicativos pessoais.
+- Imagens da oficina e do estoque autorizadas pela empresa. Hoje a página usa ilustrações identificadas.
+- Vídeo do mini torno em movimento.
+
+## Próximo projeto: Arcádia
+
+Não está publicado. Para incluir: descrição, seu papel, tecnologias, situação atual e telas que possam ser públicas. O cadastro é feito em `fonte/conteudo.py`, na lista de projetos.
 
 ## Formação e perfil
 
@@ -39,4 +44,5 @@ Para divulgar qualquer número da Gerdau ou da Sotreq, confirme antes a autoriza
 - **Normas técnicas:** NR-12, ASTM E466 e ASTM G65 são citadas apenas como referência de projeto. Para declarar conformidade seria preciso um laudo.
 - **Máquina de fadiga e abrasômetro:** aparecem como projetos, sem construção registrada. Se foram construídos, avise.
 - **Mini torno:** o texto informa que o inversor do motor principal veio com defeito de fábrica, como está no TCC.
+- **Nível de inglês:** aparece em "Estudos independentes" (leitura intermediária, conversação básica). Você preferiu não informar no InfoJobs; avise se quiser retirar daqui também.
 - **Calendário 2027:** aparece como proposta. Atualize quando começar a execução.

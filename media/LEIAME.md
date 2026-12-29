@@ -1,4 +1,10 @@
-# Vídeo ou GIF da automação no SAP
+# Vídeos e GIFs
+
+## Demonstração do Meridian (página principal)
+
+Envie `meridian.mp4` (ou `.webm`, `.gif`, `.webp`). O vídeo aparece na seção do Meridian da página principal, em português e inglês. Enquanto não houver arquivo, nada é exibido no lugar.
+
+## Automação no SAP (estudo de caso do Meridian)
 
 Coloque aqui **um** destes arquivos, com exatamente este nome:
 
