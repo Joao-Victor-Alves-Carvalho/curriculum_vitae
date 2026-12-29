@@ -1,45 +1,33 @@
-# Publicação e retorno à versão anterior
+# Versões, publicação e retorno
 
-## Onde está cada versão
-
-| Versão | Branch | Endereço |
+| Versão | Branch | Situação |
 | --- | --- | --- |
-| Publicada | `main` | https://joao-victor-alves-carvalho.github.io/curriculum_vitae/ |
-| Beta | `feat/portfolio-v2-beta` | https://raw.githack.com/Joao-Victor-Alves-Carvalho/curriculum_vitae/feat/portfolio-v2-beta/index.html |
-| Cópia da versão 1.0 | `backup/v1.0` | commit `feca989` |
+| 2.0 | `main` | Publicada em https://joao-victor-alves-carvalho.github.io/curriculum_vitae/ |
+| 1.0 | `backup/v1.0` | Cópia do site anterior (commit `feca989`). Não apague esta branch |
 
-O GitHub Pages publica um único site por repositório, a partir da `main`. Por isso a beta usa o raw.githack.com, um serviço gratuito de terceiros que exibe os arquivos de uma branch pública. Ele não altera nada no GitHub Pages.
+O GitHub Pages publica o conteúdo da `main`. Cada envio para ela atualiza o site em 1 a 2 minutos.
 
-O selo "Versão beta" e a instrução para os buscadores não indexarem aparecem sozinhos quando o endereço contém `portfolio-v2-beta`. Na versão publicada eles não aparecem, e não é preciso remover nada.
+## Voltar para a versão 1.0
 
-## Publicar a versão definitiva
+**Pelo site do GitHub:** em **Settings → Pages → Branch**, troque `main` por `backup/v1.0` e salve. Para usar a versão nova outra vez, selecione `main`.
 
-Somente com a aprovação de João Victor.
-
-Pelo site do GitHub:
-
-1. Abra https://github.com/Joao-Victor-Alves-Carvalho/curriculum_vitae/compare/main...feat/portfolio-v2-beta
-2. Clique em **Create pull request** e depois em **Merge pull request**.
-3. Espere de 1 a 2 minutos e abra o site publicado.
-
-Pelo terminal:
+**Pelo terminal:** desfaça o commit de junção da V2, sem apagar o histórico.
 
 ```bash
 git switch main
 git pull
-git merge --no-ff feat/portfolio-v2-beta
+git revert -m 1 $(git log --merges --grep="Publica o portfólio V2" -1 --format=%H)
 git push origin main
 ```
 
-Depois de publicar, confira: página inicial, versão em inglês, um estudo de caso, download do currículo e ausência do selo da beta.
+## Testar mudanças antes de publicar
 
-## Voltar para a versão 1.0
+1. Faça as mudanças em uma branch, nunca direto na `main`.
+2. Gere as páginas com `python3 fonte/gerar.py`.
+3. Veja no computador: rode `python3 -m http.server` na pasta do projeto e abra http://localhost:8000.
+4. Com tudo certo, junte a branch à `main`.
 
-**Mais rápido:** em **Settings → Pages → Branch**, troque `main` por `backup/v1.0` e salve. O site volta em 1 a 2 minutos. Para usar a versão nova outra vez, selecione `main`.
-
-**Desfazendo a publicação:** abra o pull request da V2, clique em **Revert** e faça o merge do novo pull request.
-
-Não apague a branch `backup/v1.0`.
+O selo "Versão beta" aparece sozinho no computador e em endereços que contenham `portfolio-v2-beta`. No site publicado ele não aparece.
 
 ## Criar a tag v1.0.0
 
